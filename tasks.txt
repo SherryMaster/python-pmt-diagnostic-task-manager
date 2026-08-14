@@ -1,2 +1,2 @@
-Do Eng Homework | False
-Complete project | True
+Do Eng Homework | Completed
+Complete project | Completed

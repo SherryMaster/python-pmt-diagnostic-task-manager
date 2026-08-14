@@ -10,7 +10,7 @@ def load_all_tasks():
                 title, status = raw_task.replace("\n", "").split(" | ")
                 tasks.append({
                     "title": title,
-                    "status": status
+                    "status": "Completed" if status == "Completed" else "Incomplete" if status == "Incomplete" else "Undefined"
                 })
 
 def save_all_tasks():
@@ -54,7 +54,7 @@ def display_tasks(page):
 def add_task(title):
     tasks.append({
         "title": title,
-        "status": False
+        "status": "Incomplete"
     })
     save_all_tasks()
 
@@ -72,9 +72,10 @@ def update_task_status(task_index, status):
     save_all_tasks()
 
 def manage_task(task_index):
+    print("\n")
     print(f"Task: {tasks[task_index]["title"]}")
     print(f"Status: {tasks[task_index]["status"]}")
-
+    print("\n")
     print("1) Update task title")
     print("2) Update task status")
     print("3) go back to list")
@@ -93,7 +94,7 @@ def manage_task(task_index):
 
         new_status_choice = int(input("Select new status for this task: "))
 
-        update_task_status(task_index, True if new_status_choice == 2 else False)
+        update_task_status(task_index, "Completed" if new_status_choice == 2 else "Incomplete")
 
     elif choice == 3:
         pass
