@@ -11,25 +11,50 @@ def load_all_tasks():
             })
 
 def save_all_tasks():
-    with open("tasks.txt", "a") as f:
+    with open("tasks.txt", "w") as f:
         for task in tasks:
             f.write(f"{task["title"]} | {task["status"]}")
 
 def display_main_menu():
     print("1) Add task")
     print("2) View and manage all tasks")
-    print("3) Save tasks")
-    print("4) Exit")
+    print("3) Exit")
+
+def display_tasks():
+    print("\n")
+    for i, task in enumerate(tasks):
+        print(f"{i}) {task["title"]} - {task["status"]}")
+
+
+def add_task(title):
+    tasks.append({
+        "title": title,
+        "status": False
+    })
+    save_all_tasks()
+
+def input_task():
+    print("\n")
+    task_title = input("Enter task title: ")
+    add_task(task_title)
+
 
 program_running = True
 
+load_all_tasks()
+
 while program_running:
+    print("\n------------------\n")
     print("Welcome to Personal Task manager")
 
     display_main_menu()
     choice = int(input("Enter your choice: "))
 
-    if choice == 4:
+    if choice == 1:
+        input_task()
+    elif choice == 2:
+        display_tasks()
+    elif choice == 3:
         save_all_tasks()
         program_running = False
 
